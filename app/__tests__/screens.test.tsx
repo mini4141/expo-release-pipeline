@@ -13,6 +13,15 @@ describe("drill form", () => {
   });
 });
 
+describe("quick sprint preset", () => {
+  it("logs five sprint reps in one tap", async () => {
+    const onSubmit = jest.fn();
+    await render(<DrillForm onSubmit={onSubmit} />);
+    await fireEvent.press(screen.getByTestId("drill-quick-sprint"));
+    expect(onSubmit).toHaveBeenCalledWith("sprint", 5);
+  });
+});
+
 describe("channel badge", () => {
   it("shows the active channel and update", async () => {
     await render(<ChannelBadge info={{ channel: "experiment", updateId: "abcdef12-0000", label: "1.4.1-exp", source: "ota" }} />);

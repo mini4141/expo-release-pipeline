@@ -10,6 +10,14 @@ export function DrillForm({ onSubmit }: { onSubmit: (kind: string, reps: number)
       <TextInput testID="drill-kind" placeholder="Drill (e.g. sprint)" value={kind} onChangeText={setKind} style={{ borderWidth: 1, padding: 8 }} />
       <TextInput testID="drill-reps" placeholder="Reps" keyboardType="numeric" value={reps} onChangeText={setReps} style={{ borderWidth: 1, padding: 8 }} />
       <Pressable
+        testID="drill-quick-sprint"
+        accessibilityRole="button"
+        onPress={() => onSubmit("sprint", 5)}
+        style={{ padding: 12, backgroundColor: "#2563eb", borderRadius: 8 }}
+      >
+        <Text style={{ color: "white", textAlign: "center" }}>Quick sprint (5 reps)</Text>
+      </Pressable>
+      <Pressable
         testID="drill-submit"
         accessibilityRole="button"
         disabled={!valid}
