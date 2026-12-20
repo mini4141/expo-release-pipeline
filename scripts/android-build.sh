@@ -20,7 +20,7 @@ if [ ! -f "$ROOT/.local/keys/debug.keystore" ]; then
     -dname "CN=Android Debug,O=Android,C=US" >/dev/null
 fi
 cp "$ROOT/.local/keys/debug.keystore" android/app/debug.keystore
-printf 'org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m\nreactNativeArchitectures=arm64-v8a\norg.gradle.daemon=false\n' >> android/gradle.properties
+printf '\norg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=768m\nreactNativeArchitectures=arm64-v8a\norg.gradle.daemon=false\n' >> android/gradle.properties
 echo "sdk.dir=$(cygpath -m "$ANDROID_HOME" 2>/dev/null || echo "$ANDROID_HOME")" > android/local.properties
 cd android
 ./gradlew.bat :app:assembleRelease --no-daemon --console=plain

@@ -10,7 +10,7 @@ set -a; source .local/env; set +a
 docker compose up -d --build
 for url in http://127.0.0.1:3100/healthz http://127.0.0.1:3200/healthz; do
   for _ in $(seq 1 60); do curl -fs "$url" >/dev/null && break; sleep 2; done
-  curl -fs "$url" >/dev/null && echo "up: $url"
+  curl -fs "$url" >/dev/null && echo "up: $url" || { echo "not healthy: $url"; docker compose logs --tail 30; exit 1; }
 done
 bash scripts/build-web.sh
 nohup node scripts/serve-web.mjs > .local/serve-web.log 2>&1 &

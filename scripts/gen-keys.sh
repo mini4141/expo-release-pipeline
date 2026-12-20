@@ -9,6 +9,7 @@ if [ ! -f .local/keys/private-key.pem ]; then
   openssl req -new -x509 -key .local/keys/private-key.pem -out .local/keys/certificate.pem -days 30 \
     -subj "/CN=expo-release-pipeline OTA signing (demo)"
   openssl rsa -in .local/keys/private-key.pem -pubout -out .local/keys/public-key.pem 2>/dev/null
+  chmod 644 .local/keys/*.pem  # demo key, read by the non-root container user
   echo "generated OTA signing key pair in .local/keys"
 else
   echo "OTA signing key pair already present"
