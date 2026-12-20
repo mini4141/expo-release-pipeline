@@ -21,3 +21,22 @@ Every artifact on one line, with what it proves. Screenshots are produced by `sc
 | `phase1-local/screenshots/02-dashboard.png` | Next.js coach dashboard (signed-in coach, RLS applies) |
 | `phase1-local/screenshots/03-dashboard-channels.png` | Engagement events counted per channel |
 | `phase1-local/screenshots/05-actions.png` | The Actions runs, rendered from `gh run list` |
+
+## Phase 2: cloud (Azure southeastasia, about 1 h 45 min, then destroyed)
+
+| File | Proves |
+|---|---|
+| `phase2-cloud/resources.txt` | Resources deployed by Terraform: Container Apps (updates server, dashboard), ACR, Storage, VM with self-hosted Supabase, Log Analytics |
+| `phase2-cloud/logs/cloud-ota.txt` | The headline OTA test against the cloud updates server: experiment gets 1.4.1-exp, production keeps 1.4.0, promote, rollback; bundles in Blob Storage |
+| `phase2-cloud/logs/log-analytics-updates.txt` | Structured JSON request logs of the updates server in Log Analytics |
+| `phase2-cloud/logs/supabase-migrate-cloud.txt` | Migration and seed applied to the cloud Supabase (Postgres, Auth, Storage, RLS) |
+| `phase2-cloud/tests/playwright-cloud.txt`, `.xml` | Playwright end to end against the cloud endpoints, 4/4 pass |
+| `phase2-cloud/screenshots/cloud-01-app-production.png`, `cloud-04-app-experiment.png` | Web builds on each channel against the cloud updates server |
+| `phase2-cloud/screenshots/cloud-02-dashboard.png`, `cloud-03-dashboard-channels.png`, `01-cloud-dashboard-channels.png` | Dashboard on Container Apps reading cloud Supabase, events per channel |
+| `phase2-cloud/screenshots/cloud-05-actions.png` | The Actions runs behind the OTA steps |
+
+## Phase 3: destroy
+
+| File | Proves |
+|---|---|
+| `phase3-destroy/verify-destroyed.txt` | `scripts/verify-destroyed.sh` exit 0: resource group gone, no VM, disk, IP, storage, ACR, Container Apps or tagged resource left |

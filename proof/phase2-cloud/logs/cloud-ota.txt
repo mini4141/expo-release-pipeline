@@ -1,0 +1,32 @@
+# cloud OTA (updates server on Container Apps, bundles in Blob Storage) @ 2026-12-20T04:40:38Z
+{
+  "channels": {
+    "production": {
+      "1a823562023744f5": {
+        "current": "<id>",
+        "history": []
+      }
+    },
+    "experiment": {
+      "1a823562023744f5": {
+        "current": "<id>",
+        "history": []
+      }
+    }
+  },
+  "updates": 2
+}
+production  -> 1.4.0  (update <id>)
+experiment  -> 1.4.1-exp  (update <id>)
+Name                                                                                                             Size
+---------------------------------------------------------------------------------------------------------------  -------
+state.json                                                                                                       17293
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/_expo/static/js/android/entry-ff237074f8699039ed63518f62afa284.hbc  2510507
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/017bc6ba3fc25503e5eb5e53826d48a8                             9456
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/02bc1fa7c0313217bde2d65ccbff40c9                             167
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/069d99eb1fa6712c0b9034a58c6b57dd                             483
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/0747a1317bbe9c6fc340b889ef8ab3ae                             332
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/0a328cd9c1afd0afe8e3b1ec5165b1b4                             653
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/1190ab078c57159f4245a328118fcd9a                             201
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/19eeb73b9593a38f8e9f418337fc7d10                             138
+updates/2b2c752e-efdb-4f03-9f64-74dce7ccf923/assets/20e71bdf79e3a97bf55fd9e164041578                             4752

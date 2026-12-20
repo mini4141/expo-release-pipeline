@@ -1,0 +1,4 @@
+2026-12-20T04:40:07.7448736Z {"ts":"2026-12-20T04:40:06.358Z","level":"info","msg":"publish","id":"<id>","channel":"production","runtimeVersion":"1a823562023744f5","label":"1.4.0"}
+2026-12-20T04:40:27.9091233Z {"ts":"2026-12-20T04:40:26.947Z","level":"info","msg":"publish","id":"<id>","channel":"experiment","runtimeVersion":"1a823562023744f5","label":"1.4.1-exp"}
+2026-12-20T04:40:37.7224219Z {"ts":"2026-12-20T04:40:36.159Z","level":"info","msg":"promote","from":"experiment","to":"production","id":"<id>"}
+2026-12-20T04:40:38.8209931Z {"ts":"2026-12-20T04:40:37.901Z","level":"info","msg":"rollback","channel":"production","now":"<id>"}

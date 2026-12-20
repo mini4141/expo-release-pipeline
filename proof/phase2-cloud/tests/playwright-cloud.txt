@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+publish production 1.4.0 -> HTTP 200 {"id":"<id>","channel":"production","runtimeVersion":"1a823562023744f5"}
+publish experiment 1.4.1-exp -> HTTP 200 {"id":"<id>","channel":"experiment","runtimeVersion":"1a823562023744f5"}
+  ok 1 e2e\ota.spec.ts:13:3 › OTA channels (headline) › experiment build receives 1.4.1-exp, production keeps 1.4.0 (4.5s)
+  ok 2 e2e\ota.spec.ts:24:3 › OTA channels (headline) › both builds log a drill and report events (2.5s)
+  ok 3 e2e\ota.spec.ts:36:3 › OTA channels (headline) › dashboard shows events per channel (972ms)
+promote -> HTTP 200 {"channel":"production","current":"<id>"}
+rollback -> HTTP 200 {"channel":"production","current":"<id>"}
+  ok 4 e2e\ota.spec.ts:47:3 › OTA channels (headline) › promote makes production follow experiment, rollback restores it (3.0s)
+
+  4 passed (54.6s)

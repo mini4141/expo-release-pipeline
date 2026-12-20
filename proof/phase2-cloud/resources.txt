@@ -1,0 +1,19 @@
+# Deployed resources @ 2026-12-20T04:33:50Z (subscription redacted)
+updates server: https://updates-server.thankfulstone-2c2547c8.southeastasia.azurecontainerapps.io
+dashboard: https://dashboard.thankfulstone-2c2547c8.southeastasia.azurecontainerapps.io
+supabase gateway: <vm-ip>:8000
+
+Name                                                       Location
+---------------------------------------------------------  -------------
+acrerpe8b3c7                                               southeastasia
+pip-erp-vm                                                 southeastasia
+sterpe8b3c7                                                southeastasia
+nsg-erp-vm                                                 southeastasia
+vnet-erp                                                   southeastasia
+law-erp-e8b3c7                                             southeastasia
+nic-erp-vm                                                 southeastasia
+vm-erp-supabase                                            southeastasia
+vm-erp-supabase_OsDisk_1_f718937f239340fbbc0ba3d9092d35db  southeastasia
+cae-erp                                                    southeastasia
+dashboard                                                  southeastasia
+updates-server                                             southeastasia

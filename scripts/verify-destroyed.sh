@@ -7,7 +7,7 @@ check() { if [ -z "$2" ] || [ "$2" = 0 ] || [ "$2" = false ]; then echo "OK    $
 echo "verify-destroyed @ $(date -u +%FT%TZ) (subscription redacted, region $LOCATION)"
 check "resource group $RG exists" "$(az group exists --subscription "$SUB" -n "$RG")"
 check "virtual machines vm-erp-supabase" "$(az vm list --subscription "$SUB" --query "length([?name=='vm-erp-supabase'])" -o tsv)"
-check "managed disks of the VM" "$(az disk list --subscription "$SUB" --query "length([?contains(name,'vm-erp-supabase')])" -o tsv)"
+check "managed disks of the VM" "$(az resource list --subscription "$SUB" --resource-type Microsoft.Compute/disks --query "length([?contains(name,'vm-erp-supabase')])" -o tsv)"
 check "public IPs pip-erp-vm" "$(az network public-ip list --subscription "$SUB" --query "length([?name=='pip-erp-vm'])" -o tsv)"
 check "storage accounts sterp*" "$(az storage account list --subscription "$SUB" --query "length([?starts_with(name,'sterp')])" -o tsv)"
 check "container registries acrerp*" "$(az acr list --subscription "$SUB" --query "length([?starts_with(name,'acrerp')])" -o tsv)"

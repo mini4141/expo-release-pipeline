@@ -31,15 +31,17 @@ Started: 2026-12-19T18:58:41Z  (cloud window start is written below when the fir
 - [x] `scripts/test-all.sh` green, CI green on main
 
 ## Phase 2: cloud (SPECS §10)
-- [ ] `screenshots/cloud-01-app-production.png` ... (the five screenshots against the cloud endpoints; `cloud-02-dashboard.png`, `cloud-03-dashboard-channels.png`)
-- [ ] `logs/cloud-ota.txt`, `resources.txt`
+- [x] `screenshots/cloud-01-app-production.png` ... (the five screenshots against the cloud endpoints; `cloud-02-dashboard.png`, `cloud-03-dashboard-channels.png`)
+- [x] `logs/cloud-ota.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS §11)
-- [ ] `destroy.sh` run, `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/verify-destroyed.txt`
+- [x] `destroy.sh` run, `verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/verify-destroyed.txt`
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, `docs/AI_USAGE.md`, pushed
+- [x] `docs/PORTFOLIO.md`, `README.md`, `proof/README.md`, `docs/AI_USAGE.md`, pushed
 
 ## Notes
 - Phase 1 done 2026-12-20: test-all 5/5 PASS, CI green on main (ci run 50579374026), proof in `proof/phase1-local/`.
 - Android: a Windows host build fails on the 260-character path limit in CMake object paths (also at `C:\b`); the APK is built by `scripts/android-build-docker.sh` in a Linux container (same Gradle build). CI builds it on ubuntu.
+- Phase 2 done 2026-12-20: cloud window 04:23Z to 05:07Z (about 1 h 45 min), cloud Playwright 4/4. Issue found in the cloud: GoTrue needs GOTRUE_JWT_AUD=authenticated (fixed in infra compose). deploy.sh was started twice by mistake (second run hit the state lock, harmless).
+- Phase 3 done 2026-12-20: destroy.sh then verify-destroyed.sh exit 0.

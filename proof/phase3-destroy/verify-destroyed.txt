@@ -1,0 +1,14 @@
+verify-destroyed @ 2026-12-20T05:10:23Z (subscription redacted, region southeastasia)
+OK    resource group rg-expo-release-pipeline exists
+OK    virtual machines vm-erp-supabase
+OK    managed disks of the VM
+OK    public IPs pip-erp-vm
+OK    storage accounts sterp*
+OK    container registries acrerp*
+OK    Container Apps environments cae-erp
+OK    Container Apps in rg-expo-release-pipeline
+OK    Log Analytics workspaces law-erp-*
+OK    managed environment infrastructure groups ME_cae-erp*
+--- tag query (Project=expo-release-pipeline)
+OK    no tagged resources
+RESULT: nothing billable remains

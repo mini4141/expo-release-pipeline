@@ -17,3 +17,6 @@ One line each: date, decision, reason.
 - 2026-12-19 CI keeps the OTA state between the publish, promote and rollback workflows in an Actions artifact (`ota-store`): the updates server runs inside each job and its data directory is restored from the last run.
 - 2026-12-19 Cloud Supabase is a Docker Compose subset (db, auth, rest, storage, gateway on port 8000) from the same upstream image versions as the local CLI stack; Studio and Realtime are left out. The NSG opens only port 8000; there is no SSH and the VM is operated with `az vm run-command`.
 - 2026-12-19 Log Analytics retention is 30 days, the minimum of the PerGB2018 SKU (1 day is not possible); the workspace is deleted with the group.
+- 2026-12-20 The Android APK is built in a Linux container (`scripts/android-build-docker.sh`) because the Windows 260-character path limit breaks CMake object paths in the React Native build; CI builds on ubuntu with the same Gradle build.
+- 2026-12-20 GoTrue in the cloud compose needs `GOTRUE_JWT_AUD=authenticated`, otherwise logins fail with invalid_credentials; added to `infra/supabase/docker-compose.yml`.
+- 2026-12-20 `verify-destroyed.sh` checks managed disks with `az resource list --resource-type Microsoft.Compute/disks` because `az disk list` requires a resource group, which no longer exists.
