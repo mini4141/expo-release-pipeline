@@ -1,0 +1,15 @@
+{
+  "name": "expo-release-pipeline",
+  "private": true,
+  "version": "1.4.0",
+  "scripts": {
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "@playwright/test": "1.65.2",
+    "typescript": "5.9.3"
+  }
+}
