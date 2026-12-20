@@ -6,8 +6,8 @@ dist/
 build/
 .next/
 .expo/
-android/
-ios/
+/app/android/
+/app/ios/
 infra/.terraform/
 infra/*.tfstate*
 infra/*.tfvars
