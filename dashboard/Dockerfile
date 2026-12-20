@@ -1,7 +1,7 @@
 FROM node:24-alpine AS build
 RUN npm i -g pnpm@12.3.4 --no-audit --no-fund
 WORKDIR /w
-COPY .npmrc pnpm-workspace.yaml package.json pnpm-lock.yaml ./
+COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY dashboard/package.json dashboard/
 COPY app/package.json app/
 COPY updates-server/package.json updates-server/

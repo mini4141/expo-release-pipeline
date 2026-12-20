@@ -2,5 +2,6 @@ packages:
   - app
   - dashboard
   - updates-server
+nodeLinker: hoisted
 allowBuilds:
   "@parcel/watcher": false
