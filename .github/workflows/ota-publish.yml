@@ -1,0 +1,29 @@
+name: ota-publish
+on:
+  workflow_dispatch:
+    inputs:
+      channel: { description: "production or experiment", required: true, default: experiment, type: choice, options: [experiment, production] }
+      label: { description: "release label", required: true, default: "1.4.1-exp" }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ota-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 12.3.4 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: pnpm install --frozen-lockfile
+      - name: OTA publish
+        run: bash scripts/ota-ci.sh publish "${{ inputs.channel }}" "${{ inputs.label }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ota-store
+          path: .local/ota-data
+          include-hidden-files: true
+          retention-days: 7

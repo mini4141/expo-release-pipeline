@@ -1,0 +1,2 @@
+package_name("dev.alvie.traininglog")
+app_identifier("dev.alvie.traininglog")

@@ -1,0 +1,29 @@
+name: expo-release-pipeline
+services:
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    command: azurite-blob --blobHost 0.0.0.0 --skipApiVersionCheck
+    ports: ["10000:10000"]
+    labels: { project: expo-release-pipeline }
+  updates-server:
+    build: ./updates-server
+    depends_on: [azurite]
+    ports: ["3100:3100"]
+    environment:
+      UPDATES_STORAGE: blob
+      AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;
+      BUNDLE_CONTAINER: bundles
+      UPDATES_ADMIN_TOKEN: ${UPDATES_ADMIN_TOKEN:-local-admin-token}
+      CODE_SIGNING_KEY_FILE: /keys/private-key.pem
+    volumes: ["./.local/keys:/keys:ro"]
+    labels: { project: expo-release-pipeline }
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports: ["3200:3200"]
+    environment:
+      SUPABASE_URL: http://host.docker.internal:54321
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?run scripts/dev-up.sh}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    labels: { project: expo-release-pipeline }

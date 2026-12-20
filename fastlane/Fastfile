@@ -1,0 +1,50 @@
+# Release lanes in validate mode: build/inspect the release artifact and validate store metadata.
+# The upload steps are present but skipped unless store credentials exist (they do not in this repo).
+
+APP_DIR = File.expand_path("../app", __dir__)
+
+def app_version
+  JSON.parse(File.read(File.join(APP_DIR, "package.json")))["version"]
+end
+
+def validate_metadata!(dir, title_max:, desc_max:)
+  title = File.read(File.join(dir, "title.txt")).strip
+  desc = File.read(File.join(dir, "full_description.txt")).strip
+  UI.user_error!("title longer than #{title_max}") if title.length > title_max
+  UI.user_error!("description longer than #{desc_max}") if desc.length > desc_max
+  UI.success("metadata ok: #{title.length}/#{title_max} title, #{desc.length}/#{desc_max} description")
+end
+
+platform :android do
+  desc "Validate the Play release: version code is monotonic, changelog fits, metadata fits"
+  lane :release_validate do
+    code = Integer(ENV.fetch("VERSION_CODE"))
+    last = Integer(ENV.fetch("LAST_PUBLISHED_VERSION_CODE", "0"))
+    UI.user_error!("versionCode #{code} is not above #{last}") unless code > last
+    changelog = File.join(__dir__, "metadata/android/en-US/changelogs/#{code}.txt")
+    UI.user_error!("missing changelog #{changelog}") unless File.exist?(changelog)
+    UI.user_error!("changelog over 500 chars") if File.read(changelog).length > 500
+    validate_metadata!(File.join(__dir__, "metadata/android/en-US"), title_max: 30, desc_max: 4000)
+    if ENV["SUPPLY_JSON_KEY"]
+      supply(track: "internal", aab: ENV.fetch("AAB_PATH"), validate_only: true)
+    else
+      UI.important("SUPPLY_JSON_KEY not set: supply upload skipped (validate mode)")
+    end
+    UI.success("android release_validate passed for #{app_version} (code #{code})")
+  end
+end
+
+platform :ios do
+  desc "Validate the App Store Connect release metadata and build number"
+  lane :release_validate do
+    build = Integer(ENV.fetch("BUILD_NUMBER"))
+    UI.user_error!("build number must be positive") unless build > 0
+    validate_metadata!(File.join(__dir__, "metadata/ios/en-US"), title_max: 30, desc_max: 4000)
+    if ENV["APP_STORE_CONNECT_API_KEY_PATH"]
+      pilot(skip_submission: true, skip_waiting_for_build_processing: true)
+    else
+      UI.important("App Store Connect key not set: pilot upload skipped (validate mode)")
+    end
+    UI.success("ios release_validate passed for #{app_version} (build #{build})")
+  end
+end
