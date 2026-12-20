@@ -11,7 +11,7 @@ bash scripts/gen-keys.sh
 
 # restore the latest store from an earlier run (any of the three workflows)
 if [ -n "${GH_TOKEN:-}" ] && [ -n "${GITHUB_REPOSITORY:-}" ]; then
-  run_id="$(gh run list -R "$GITHUB_REPOSITORY" --status success --limit 30 --json databaseId,workflowName,createdAt \
+  run_id="$(gh run list -R "$GITHUB_REPOSITORY" --status success --limit 100 --json databaseId,workflowName,createdAt \
     --jq '[.[] | select(.workflowName == "ota-publish" or .workflowName == "promote" or .workflowName == "rollback")] | sort_by(.createdAt) | last | .databaseId // empty' || true)"
   if [ -n "$run_id" ]; then
     gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n ota-store -D "$UPDATES_DATA_DIR" && echo "restored ota-store from run $run_id"
