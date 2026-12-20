@@ -1,0 +1,42 @@
+{
+  "name": "app",
+  "private": true,
+  "version": "1.4.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web",
+    "export:android": "expo export --platform android",
+    "test": "jest",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "expo": "~58.1.4",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "expo-updates": "~58.0.24",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.17",
+    "jest-junit": "^17.0.0",
+    "react-test-renderer": "^19.3.1",
+    "typescript": "5.9.3"
+  }
+}
