@@ -1,9 +1,8 @@
 import { execSync } from "node:child_process";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { coach, urls } from "./env";
 
 const sh = (cmd: string) => execSync(cmd, { stdio: "inherit", env: { ...process.env, UPDATES_SERVER_URL: urls.updates } });
-const label = async (page: Page) => page.getByTestId("badge-label").textContent();
 
 test.describe.serial("OTA channels (headline)", () => {
   test.beforeAll(() => {
@@ -51,6 +50,6 @@ test.describe.serial("OTA channels (headline)", () => {
     await expect(page.getByTestId("badge-label")).toHaveText("Release: 1.4.1-exp");
     sh("bash scripts/ota-promote.sh rollback");
     await page.goto(urls.production);
-    expect(await label(page)).toBe("Release: 1.4.0");
+    await expect(page.getByTestId("badge-label")).toHaveText("Release: 1.4.0");
   });
 });

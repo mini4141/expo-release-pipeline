@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="9" failures="0" errors="0" time="5.106">
+  <testsuite name="channel check" errors="0" failures="0" skipped="0" timestamp="2026-12-20T04:06:21" time="1.888" tests="2">
+    <testcase classname="channel check reads the label of the update served for the channel" name="channel check reads the label of the update served for the channel" time="0.015">
+    </testcase>
+    <testcase classname="channel check falls back to the embedded bundle when the server only sends a directive" name="channel check falls back to the embedded bundle when the server only sends a directive" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="versioning rule" errors="0" failures="0" skipped="0" timestamp="2026-12-20T04:06:21" time="1.946" tests="4">
+    <testcase classname="versioning rule takes the build number from the CI run number" name="versioning rule takes the build number from the CI run number" time="0.013">
+    </testcase>
+    <testcase classname="versioning rule packs version and build into a monotonic android versionCode" name="versioning rule packs version and build into a monotonic android versionCode" time="0.002">
+    </testcase>
+    <testcase classname="versioning rule keeps the runtime version when only JS-only dependencies change" name="versioning rule keeps the runtime version when only JS-only dependencies change" time="0.034">
+    </testcase>
+    <testcase classname="versioning rule changes the runtime version when native code changes, so an OTA update never targets the wrong binary" name="versioning rule changes the runtime version when native code changes, so an OTA update never targets the wrong binary" time="0.002">
+    </testcase>
+  </testsuite>
+  <testsuite name="drill form" errors="0" failures="0" skipped="0" timestamp="2026-12-20T04:06:21" time="3.276" tests="3">
+    <testcase classname="drill form submits a valid drill" name="drill form submits a valid drill" time="0.761">
+    </testcase>
+    <testcase classname="quick sprint preset logs five sprint reps in one tap" name="quick sprint preset logs five sprint reps in one tap" time="0.006">
+    </testcase>
+    <testcase classname="channel badge shows the active channel and update" name="channel badge shows the active channel and update" time="0.004">
+    </testcase>
+  </testsuite>
+</testsuites>

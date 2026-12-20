@@ -1,0 +1,10 @@
+[04:08:32]: Driving the lane 'android release_validate' 🚀
+[04:08:32]: metadata ok: 12/30 title, 73/4000 description
+[04:08:32]: SUPPLY_JSON_KEY not set: supply upload skipped (validate mode)
+[04:08:32]: android release_validate passed for 1.4.1 (code 10401001)
+[04:08:32]: fastlane.tools finished successfully 🎉
+[04:08:36]: Driving the lane 'ios release_validate' 🚀
+[04:08:36]: metadata ok: 12/30 title, 73/4000 description
+[04:08:36]: App Store Connect key not set: pilot upload skipped (validate mode)
+[04:08:36]: ios release_validate passed for 1.4.1 (build 1)
+[04:08:36]: fastlane.tools finished successfully 🎉

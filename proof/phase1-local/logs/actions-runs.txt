@@ -1,0 +1,15 @@
+completed	success	rollback	rollback	main	workflow_dispatch	50575671912	32s	2026-12-20T03:27:23Z
+completed	success	promote	promote	main	workflow_dispatch	50575588482	48s	2026-12-20T03:26:25Z
+completed	success	ota-publish	ota-publish	main	workflow_dispatch	50575499221	49s	2026-12-20T03:25:23Z
+completed	failure	fix: look further back for OTA runs	ci	main	push	50575494069	4m14s	2026-12-20T03:25:20Z
+completed	success	fix: restore the OTA store from the newest successful OTA workflow run	ci	main	push	50575473891	14m49s	2026-12-20T03:25:08Z
+completed	success	rollback	rollback	main	workflow_dispatch	50575202503	32s	2026-12-20T03:22:03Z
+completed	success	promote	promote	main	workflow_dispatch	50575106387	48s	2026-12-20T03:20:59Z
+completed	success	ota-publish	ota-publish	main	workflow_dispatch	50575016219	49s	2026-12-20T03:20:03Z
+completed	success	ota-publish	ota-publish	main	workflow_dispatch	50574930210	45s	2026-12-20T03:19:03Z
+completed	success	release	release	main	workflow_dispatch	50574064099	30s	2026-12-20T03:09:27Z
+completed	success	fix: version private workspace packages with changesets	ci	main	push	50574063476	12m55s	2026-12-20T03:09:27Z
+completed	failure	release	release	main	workflow_dispatch	50573863465	20s	2026-12-20T03:07:10Z
+completed	success	ci: allow running the release workflow by hand	ci	main	push	50573853761	11m30s	2026-12-20T03:07:04Z
+completed	failure	ci: version commit pushed by the release workflow (no PR), pinned sup…	ci	main	push	50573836222	4m2s	2026-12-20T03:06:52Z
+completed	failure	feat: one-tap quick sprint preset (changeset); android build runs in …	release	main	push	50573738707	27s	2026-12-20T03:05:45Z

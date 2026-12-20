@@ -1,0 +1,22 @@
+# GitHub Actions: OTA publish -> promote -> rollback (each a separate workflow run; state travels in the ota-store artifact)
+ota-publish.yml run 50575499221: success
+restored ota-store from run 50575202503
+production  -> no update (embedded bundle)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+publish production 1.4.0 -> HTTP 200 {"id":"981968c4-ef3e-4a8d-bb51-c0bddefc968b","channel":"production","runtimeVersion":"1a823562023744f5"}
+production  -> 1.4.0  (update 981968c4-ef3e-4a8d-bb51-c0bddefc968b)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+promote.yml run 50575588482: success
+restored ota-store from run 50575499221
+production  -> 1.4.0  (update 981968c4-ef3e-4a8d-bb51-c0bddefc968b)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+promote -> HTTP 200 {"channel":"production","current":"cc49b797-852e-4ff7-9b4a-194e75cb3194"}
+production  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+rollback.yml run 50575671912: success
+restored ota-store from run 50575588482
+production  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)
+rollback -> HTTP 200 {"channel":"production","current":"981968c4-ef3e-4a8d-bb51-c0bddefc968b"}
+production  -> 1.4.0  (update 981968c4-ef3e-4a8d-bb51-c0bddefc968b)
+experiment  -> 1.4.1-exp  (update cc49b797-852e-4ff7-9b4a-194e75cb3194)

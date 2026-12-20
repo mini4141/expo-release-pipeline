@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testsuite name="expo-updates protocol contract" time="0.158260" disabled="0" errors="0" tests="2" failures="0" skipped="0" hostname="DESKTOP-LSTSC86">
+		<testcase name="returns the protocol headers and a signed manifest with the required fields" time="0.123391" classname="test" file="C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\8-expo-release-pipeline\updates-server\test\protocol.test.ts"/>
+		<testcase name="replies noUpdateAvailable when the device already runs the served update" time="0.032002" classname="test" file="C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\8-expo-release-pipeline\updates-server\test\protocol.test.ts"/>
+	</testsuite>
+	<testsuite name="channels, promote and rollback (headline)" time="0.138612" disabled="0" errors="0" tests="3" failures="0" skipped="0" hostname="DESKTOP-LSTSC86">
+		<testcase name="serves an experiment update only to the experiment channel, then promotes and rolls back" time="0.102616" classname="test" file="C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\8-expo-release-pipeline\updates-server\test\protocol.test.ts"/>
+		<testcase name="never serves an update to a different runtime version" time="0.031787" classname="test" file="C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\8-expo-release-pipeline\updates-server\test\protocol.test.ts"/>
+		<testcase name="rejects admin calls without the token" time="0.003408" classname="test" file="C:\Users\ThinkPad\Pictures\mmvie-v3\weeks\week-4\repos\8-expo-release-pipeline\updates-server\test\protocol.test.ts"/>
+	</testsuite>
+	<!-- tests 5 -->
+	<!-- suites 2 -->
+	<!-- pass 5 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1472.7484 -->
+</testsuites>

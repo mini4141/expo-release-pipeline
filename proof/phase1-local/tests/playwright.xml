@@ -1,0 +1,38 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="49.21136">
+<testsuite name="ota.spec.ts" timestamp="2026-12-20T04:08:40.425Z" hostname="" tests="4" failures="0" skipped="0" time="7.412" errors="0">
+<testcase name="OTA channels (headline) › experiment build receives 1.4.1-exp, production keeps 1.4.0" classname="ota.spec.ts" time="1.385">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[publish production 1.4.0 -> HTTP 200 {"id":"063300e6-221c-4865-a79a-287c2c5df915","channel":"production","runtimeVersion":"1a823562023744f5"}
+publish experiment 1.4.1-exp -> HTTP 200 {"id":"e7fab45e-c028-4c8e-926f-06cfebdccb71","channel":"experiment","runtimeVersion":"1a823562023744f5"}
+]]>
+</system-out>
+</testcase>
+<testcase name="OTA channels (headline) › both builds log a drill and report events" classname="ota.spec.ts" time="2.632">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="OTA channels (headline) › dashboard shows events per channel" classname="ota.spec.ts" time="0.497">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="OTA channels (headline) › promote makes production follow experiment, rollback restores it" classname="ota.spec.ts" time="2.898">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-out>
+<![CDATA[promote -> HTTP 200 {"channel":"production","current":"e7fab45e-c028-4c8e-926f-06cfebdccb71"}
+rollback -> HTTP 200 {"channel":"production","current":"063300e6-221c-4865-a79a-287c2c5df915"}
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

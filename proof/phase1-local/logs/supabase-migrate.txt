@@ -1,0 +1,6 @@
+Restarting containers...
+Finished supabase db reset on branch main.
+{"version":"","message":"Reset local database.","target":{"kind":"local","host":"127.0.0.1","port":54322}}
+Warning: --local isn't needed (local is the default) and will be removed in v4
+Target: local stack (127.0.0.1:54322)
+{"migrations":[{"local":"20261219000000","remote":"20261219000000","time":"2026-12-19 00:00:00"}],"message":"Migrations listed","target":{"kind":"local","host":"127.0.0.1","port":54322}}
