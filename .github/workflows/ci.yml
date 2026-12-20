@@ -76,7 +76,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.7.0 }
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Start the stack (Supabase, updates server, dashboard, two web builds)
